@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban Web</title>
+  <meta name="description" content="Quadro Kanban em HTML, CSS e JavaScript puro, com arrastar e soltar, filtros, prazos e tema escuro.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>📋 Kanban Web</h1>
+    <div class="acoes-topo">
+      <button type="button" id="btn-nova" class="btn btn-primario">+ Nova tarefa</button>
+      <button type="button" id="btn-exportar" class="btn">Exportar</button>
+      <label class="btn" for="input-importar">Importar</label>
+      <input type="file" id="input-importar" accept="application/json" hidden>
+      <button type="button" id="btn-tema" class="btn" aria-label="Alternar tema claro/escuro">🌙</button>
+    </div>
+  </header>
+
+  <section class="painel" aria-label="Resumo e filtros">
+    <div class="estatisticas" id="estatisticas" aria-live="polite"></div>
+    <div class="filtros">
+      <input type="search" id="filtro-texto" placeholder="Buscar por título, descrição ou tag…" aria-label="Buscar tarefas">
+      <select id="filtro-prioridade" aria-label="Filtrar por prioridade">
+        <option value="">Todas as prioridades</option>
+        <option value="alta">Alta</option>
+        <option value="media">Média</option>
+        <option value="baixa">Baixa</option>
+      </select>
+      <label class="check"><input type="checkbox" id="ordenar-prioridade"> Ordenar por prioridade</label>
+    </div>
+  </section>
+
+  <main class="quadro" id="quadro"></main>
+
+  <dialog id="dialogo-tarefa">
+    <form id="form-tarefa" method="dialog">
+      <h2 id="titulo-dialogo">Nova tarefa</h2>
+      <label>Título*
+        <input name="titulo" required maxlength="120" autocomplete="off">
+      </label>
+      <label>Descrição
+        <textarea name="descricao" rows="3"></textarea>
+      </label>
+      <div class="linha">
+        <label>Prioridade
+          <select name="prioridade">
+            <option value="baixa">Baixa</option>
+            <option value="media" selected>Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <label>Prazo
+          <input type="date" name="prazo">
+        </label>
+      </div>
+      <label>Tags (separadas por vírgula)
+        <input name="tags" placeholder="ex.: front, bug" autocomplete="off">
+      </label>
+      <p class="erro" id="erro-form" role="alert"></p>
+      <div class="acoes-form">
+        <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="tpl-cartao">
+    <article class="cartao" draggable="true" tabindex="0">
+      <div class="cartao-topo">
+        <span class="prioridade"></span>
+        <span class="prazo"></span>
+      </div>
+      <h3 class="cartao-titulo"></h3>
+      <p class="cartao-descricao"></p>
+      <ul class="tags"></ul>
+      <div class="cartao-acoes">
+        <button type="button" class="icone" data-acao="esquerda" aria-label="Mover para a coluna anterior">◀</button>
+        <button type="button" class="icone" data-acao="editar" aria-label="Editar tarefa">✏️</button>
+        <button type="button" class="icone" data-acao="excluir" aria-label="Excluir tarefa">🗑️</button>
+        <button type="button" class="icone" data-acao="direita" aria-label="Mover para a próxima coluna">▶</button>
+      </div>
+    </article>
+  </template>
+
+  <footer class="rodape">Feito com HTML, CSS e JavaScript puro · dados salvos no seu navegador</footer>
+</body>
+</html>
